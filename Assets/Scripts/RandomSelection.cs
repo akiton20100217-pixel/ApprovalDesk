@@ -3,14 +3,20 @@ using Random = UnityEngine.Random;
 
 public class RandomSelection : MonoBehaviour
 {
+    public static RandomSelection Instance { get; private set; }
+    
     //提案書の複製前にdictionaryの_IDをランダムに取得し保存する
     [Header("*** Setting ***")]
-    [SerializeField] private EventDataBase _eventDataBase;
-    public int currentID {get ; private set;}
-    
-    public int RandomizeID()
+    public int currentID {get ; private set;} // 色んなとこで使う
+
+    void Awake()
     {
-        currentID = Random.Range(0, _eventDataBase._Events.Count);
+        Instance = this;
+    }
+    
+    public int RandomizeID(int min, int max)
+    {
+        currentID = Random.Range(min, max);
         return currentID;
     }
 }

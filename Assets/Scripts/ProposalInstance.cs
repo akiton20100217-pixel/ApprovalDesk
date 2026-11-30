@@ -1,4 +1,3 @@
-using System;
 using TMPro;
 using UnityEngine;
 
@@ -16,12 +15,11 @@ public class ProposalInstance : MonoBehaviour
     [HideInInspector] public GameObject _InstantProposal;
 
     [Header("*** Proposal TextUI Settings ***")] //提案書の複製時の文章
-    [SerializeField] private TextMeshProUGUI _NameText;
-    [SerializeField] private TextMeshProUGUI _DescriptionText;
+    [SerializeField] private TextMeshProUGUI _NameText, _DescriptionText;
     
-    [Header("*** ClassSetting ***")]
-    [SerializeField] private RandomSelection _RandomSelection;
+    [Header("*** Class Setting ***")]
     [SerializeField] private PrefabProposal _prefabProposal;
+    [SerializeField] private EventDataBase _eventDataBase;
 
     void Start()
     {
@@ -36,8 +34,9 @@ public class ProposalInstance : MonoBehaviour
         //提案書がシーン内にない場合、提案書を生成する
         if (_IsProposalActive == false)
         {
-            _RandomSelection.RandomizeID(); //ここでランダム選出のIDが返ってくる
-            //ここに提案書のprefabのTMPのtextを↑から貰ったランダムIDをと同じ要素のtextにする
+            RandomSelection.Instance.RandomizeID(0, _eventDataBase._Events.Count); //ここでランダム選出のIDが返ってくる
+            //ここに提案書のprefabのTMPのtextをRandomSelection.Instance.currentIDと同じ要素のtextにする
+            Debug.Log(RandomSelection.Instance.currentID);
             _InstantProposal = Instantiate(_ProposalPrefab, _InstancePoint.position, Quaternion.identity, _Canvas.transform);
             _IsProposalActive = true;
         }

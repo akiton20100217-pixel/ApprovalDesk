@@ -35,7 +35,7 @@ MonoBehaviour:
     _RejMoney: 0
     _RejSatisfaction: 0
     _RejTrust: 0
-  - _ID: 0
+  - _ID: 2
     _Name: 
     _Discription: 
     _AppPower: 0
@@ -46,7 +46,7 @@ MonoBehaviour:
     _RejMoney: 0
     _RejSatisfaction: 0
     _RejTrust: 0
-  - _ID: 0
+  - _ID: 3
     _Name: 
     _Discription: 
     _AppPower: 0
@@ -57,7 +57,7 @@ MonoBehaviour:
     _RejMoney: 0
     _RejSatisfaction: 0
     _RejTrust: 0
-  - _ID: 0
+  - _ID: 4
     _Name: 
     _Discription: 
     _AppPower: 0
@@ -68,7 +68,7 @@ MonoBehaviour:
     _RejMoney: 0
     _RejSatisfaction: 0
     _RejTrust: 0
-  - _ID: 0
+  - _ID: 5
     _Name: 
     _Discription: 
     _AppPower: 0
@@ -79,7 +79,7 @@ MonoBehaviour:
     _RejMoney: 0
     _RejSatisfaction: 0
     _RejTrust: 0
-  - _ID: 0
+  - _ID: 6
     _Name: 
     _Discription: 
     _AppPower: 0
@@ -90,7 +90,7 @@ MonoBehaviour:
     _RejMoney: 0
     _RejSatisfaction: 0
     _RejTrust: 0
-  - _ID: 0
+  - _ID: 7
     _Name: 
     _Discription: 
     _AppPower: 0
@@ -101,7 +101,7 @@ MonoBehaviour:
     _RejMoney: 0
     _RejSatisfaction: 0
     _RejTrust: 0
-  - _ID: 0
+  - _ID: 8
     _Name: 
     _Discription: 
     _AppPower: 0
@@ -112,7 +112,18 @@ MonoBehaviour:
     _RejMoney: 0
     _RejSatisfaction: 0
     _RejTrust: 0
-  - _ID: 0
+  - _ID: 9
+    _Name: 
+    _Discription: 
+    _AppPower: 0
+    _AppMoney: 0
+    _AppSatisfaction: 0
+    _AppTrust: 0
+    _RejPower: 0
+    _RejMoney: 0
+    _RejSatisfaction: 0
+    _RejTrust: 0
+  - _ID: 10
     _Name: 
     _Discription: 
     _AppPower: 0
