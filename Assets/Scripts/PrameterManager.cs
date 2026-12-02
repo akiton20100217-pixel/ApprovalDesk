@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class ParameterManager
+public class ParameterManager : MonoBehaviour
 {
     [Header("*** Parameters ***")]
     public int _Electricity { get;　private set; } = 5;

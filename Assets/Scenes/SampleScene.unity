@@ -308,7 +308,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b27971d0bd4310740b8360f6fbb3c7f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIParamata
-  _ParameterManager: {fileID: 451364596}
+  _ParameterManager: {fileID: 0}
   _MoneyScrollbar: {fileID: 1096715864}
   _ElectricityScrollbar: {fileID: 1392316943}
   _SatisfactionScrollbar: {fileID: 942952386}
@@ -2165,7 +2165,7 @@ MonoBehaviour:
   _RejectButton: {fileID: 609313835}
   _ProposalInstance: {fileID: 817015687}
   _ProposalData: {fileID: 11400000, guid: f46265fc723a06c43923c29027c4619b, type: 2}
-  _ParameterManager: {fileID: 451364596}
+  _ParameterManager: {fileID: 0}
 --- !u!4 &1409972674
 Transform:
   m_ObjectHideFlags: 0
