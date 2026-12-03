@@ -228,8 +228,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 08db1b7c9d6473f4fb3b82a3f2af8353, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PrefabProposal
-  _Nametext: {fileID: 1123470097669922957}
-  _Discriptiontext: {fileID: 6510710776509400767}
+  _Nametext: {fileID: 6033559781097414972}
+  _Discriptiontext: {fileID: 960457486945227705}
 --- !u!1 &6510710776509400767
 GameObject:
   m_ObjectHideFlags: 0

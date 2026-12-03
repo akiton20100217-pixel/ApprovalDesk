@@ -3,21 +3,21 @@ using UnityEngine;
 public class ParameterManager : MonoBehaviour
 {
     [Header("*** Parameters ***")]
-    public int _Electricity { get;　private set; } = 5;
+    public int _Electricity { get;　private set; } = 50;
     public int _Money { get; private set; } = 50;
     public int _Satisfaction { get; private set; } = 50;
     public int _Reliability { get; private set; } = 50;
 
     public void ApplyProposal(ProposalMasterData proposalData, bool isApproved)
     {
-        if (isApproved)
+        if (isApproved)//== true
         {
             _Electricity += (int)proposalData._ApprovalElectricity;
             _Money += (int)proposalData._ApprovalMoney;
             _Satisfaction += (int)proposalData._ApprovalSatisfaction;
             _Reliability += (int)proposalData._ApprovalReliability;
         }
-        else
+        if (isApproved != true)
         {
             _Electricity += (int)proposalData._RejectElectricity;
             _Money += (int)proposalData._RejectMoney;
