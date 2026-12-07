@@ -1454,6 +1454,7 @@ MonoBehaviour:
   _IsProposalActive: 0
   _ProposalCount: 0
   _InstantProposal: {fileID: 0}
+  _ProposalID: 0
   _NameText: {fileID: 517526582}
   _DescriptionText: {fileID: 1916395832}
   _prefabProposal: {fileID: 7916635470278908397, guid: e61a072730cbe1e498b420209bd78c2b, type: 3}
@@ -2165,7 +2166,7 @@ MonoBehaviour:
   _RejectButton: {fileID: 609313835}
   _ProposalInstance: {fileID: 817015687}
   _ProposalData: {fileID: 11400000, guid: f46265fc723a06c43923c29027c4619b, type: 2}
-  _ParameterManager: {fileID: 0}
+  _ParameterManager: {fileID: 451364596}
 --- !u!4 &1409972674
 Transform:
   m_ObjectHideFlags: 0
@@ -2625,7 +2626,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1925922185}
   m_Layer: 0
-  m_Name: GameSceneManager
+  m_Name: GameSceneScripts
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
