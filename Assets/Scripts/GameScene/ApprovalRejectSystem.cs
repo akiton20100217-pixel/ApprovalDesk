@@ -15,6 +15,7 @@ public class ApprovalRejectSystem : MonoBehaviour
     [Header("*** Parameter Manager Reference ***")]
     public ProposalMasterData _ProposalData;
     public ParameterManager _ParameterManager;
+    public SceneManager _SceneManager;
     void Start()
     {
         //各ボタンに「離した瞬間」のイベントを登録
@@ -49,13 +50,13 @@ public class ApprovalRejectSystem : MonoBehaviour
     private void OnApprovalButtonPointerUp(BaseEventData data)
     {
         PushButton();
-        _ParameterManager.ApplyProposal(_ProposalData, true); //承認ボタンが押されたときのパラメータ変動処理
+        _ParameterManager.ApplyProposal(true); //承認ボタンが押されたときのパラメータ変動処理
     }
 
     private void OnRejectButtonPointerUp(BaseEventData data)
     {
         PushButton();
-        _ParameterManager.ApplyProposal(_ProposalData, false); //拒否ボタンが押されたときのパラメータ変動処理
+        _ParameterManager.ApplyProposal(false); //拒否ボタンが押されたときのパラメータ変動処理
     }
 
     private void PushButton() //ボタンが押されたときの処理
@@ -64,15 +65,15 @@ public class ApprovalRejectSystem : MonoBehaviour
 
         _ProposalInstance._ProposalCount++; //提案書カウント++
         Destroy(_ProposalInstance._InstantProposal); //提案書を破棄する
-        //Debug.Log("Proposal destroyed.");
 
         _ProposalInstance._IsProposalActive = false; //提案書がシーン内にない状態にする
 
         //ゲームクリア判定
         if (_ProposalInstance._ProposalCount >= 5) //5はクリアに必要な提案書数なので後々、変数で管理
         {
-            Debug.Log("Game Clear!");
             //ゲームクリアの演出処理をここに追加
+
+            _SceneManager.LoadScene(1);
         }
         else
         {

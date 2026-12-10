@@ -2,15 +2,30 @@ using UnityEngine;
 
 public class TitleManager : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [Header("*** Class Settings***")]
+    public SceneManager _SceneManager;
+
+    public void OnGameStartButton()
+    {
+        _SceneManager.LoadScene(0);
+    }
+
+    public void OnSettingsButton()
     {
         
     }
 
-    // Update is called once per frame
-    void Update()
+    public void OnTutorialButton()
     {
         
+    }
+
+    public void OnExitButton()
+    {
+        Application.Quit();
+        //↓確認用
+        #if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+        #endif
     }
 }

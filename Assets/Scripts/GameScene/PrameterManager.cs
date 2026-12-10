@@ -8,21 +8,29 @@ public class ParameterManager : MonoBehaviour
     public int _Satisfaction { get; private set; } = 50;
     public int _Reliability { get; private set; } = 50;
 
-    public void ApplyProposal(ProposalMasterData proposalData, bool isApproved)
+    [Header("*** Class Setting ***")]
+    public SceneManager _sceneManager;
+    public EventDataBase _eventDataBase;
+    public RandomSelection _randomSelection;
+    
+
+    public void ApplyProposal(bool isApproved)
     {
-        if (isApproved)//== true
+        int randomID = _randomSelection.currentID;
+        
+        if (isApproved == true)
         {
-            _Electricity += (int)proposalData._ApprovalElectricity;
-            _Money += (int)proposalData._ApprovalMoney;
-            _Satisfaction += (int)proposalData._ApprovalSatisfaction;
-            _Reliability += (int)proposalData._ApprovalReliability;
+            _Electricity += _eventDataBase._Events[randomID]._AppElectricity;
+            _Money += _eventDataBase._Events[randomID]._AppMoney;
+            _Satisfaction += _eventDataBase._Events[randomID]._AppSatisfaction;
+            _Reliability += _eventDataBase._Events[randomID]._AppTrust;
         }
-        if (isApproved != true)
+        if (isApproved == false)
         {
-            _Electricity += (int)proposalData._RejectElectricity;
-            _Money += (int)proposalData._RejectMoney;
-            _Satisfaction += (int)proposalData._RejectSatisfaction;
-            _Reliability += (int)proposalData._RejectReliability;
+            _Electricity += _eventDataBase._Events[randomID]._RejElectricity;
+            _Money +=  _eventDataBase._Events[randomID]._RejMoney;
+            _Satisfaction += _eventDataBase._Events[randomID]._RejSatisfaction;
+            _Reliability += _eventDataBase._Events[randomID]._AppTrust;
         }
 
         ClampValue();
@@ -40,9 +48,12 @@ public class ParameterManager : MonoBehaviour
 
     void CheckParameters()
     {
-        if (_Money <= 0 || _Electricity <= 0 || _Satisfaction <= 0 || _Reliability <= 0)
+        if (_Money <= 0 || _Electricity <= 0 || _Satisfaction <= 0 || _Reliability <= 0 ||
+            _Money >= 100 || _Electricity >= 100 || _Satisfaction >= 100  || _Reliability >= 100)
+            //将来的に様々な（例：金と電気が同時に100など）場面に対応させる
         {
             // Handle game over logic here
+            _sceneManager.LoadScene(2);
             Debug.Log("Game Over!");
         }
     }

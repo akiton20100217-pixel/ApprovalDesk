@@ -28,10 +28,10 @@ public class SceneManager : ScriptableObject
 #endif
     }
     
-    public void LoadStage(int SceneIndex)
+    public void LoadScene(int SceneIndex)
     {
-        int LoadNumber = Array.IndexOf(_SceneNames, SceneIndex);
+        //int LoadNumber = Array.IndexOf(_SceneNames, SceneIndex);
 
-        UnityEngine.SceneManagement.SceneManager.LoadScene(_SceneNames[LoadNumber]);
+        UnityEngine.SceneManagement.SceneManager.LoadScene(_SceneNames[SceneIndex]);
     }
 }

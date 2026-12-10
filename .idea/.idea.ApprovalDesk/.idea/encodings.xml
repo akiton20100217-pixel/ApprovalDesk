@@ -3,6 +3,7 @@
   <component name="Encoding">
     <file url="file://$PROJECT_DIR$/Assets/Scripts/ApprovalRejectSystem.cs" charset="windows-31j" />
     <file url="file://$PROJECT_DIR$/Assets/Scripts/GameScene/ApprovalRejectSystem.cs" charset="windows-31j" />
+    <file url="file://$PROJECT_DIR$/Assets/Scripts/GameScene/ProposalInstance.cs" charset="windows-31j" />
     <file url="file://$PROJECT_DIR$/Assets/Scripts/ProposalInstance.cs" charset="windows-31j" />
   </component>
 </project>

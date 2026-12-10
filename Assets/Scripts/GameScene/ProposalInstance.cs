@@ -40,8 +40,6 @@ public class ProposalInstance : MonoBehaviour
             //RandomでDictionaryから_IDを選出しClass内の変数に保存
             RandomSelection.Instance.RandomizeID(0, _eventDataBase._Events.Count); //ここでランダム選出のIDが返ってくる
             _ProposalID = RandomSelection.Instance.currentID;
-            Debug.Log("RandomSelection ID:" + RandomSelection.Instance.currentID);
-            Debug.Log("ProposalInstance ID:" + _ProposalID);
             
             //ここに提案書のprefabのTMPのtextを_ProposalIDと同じ要素のtextにする
             _prefabProposal._Name.text = _eventDataBase._Events[_ProposalID]._Name;
