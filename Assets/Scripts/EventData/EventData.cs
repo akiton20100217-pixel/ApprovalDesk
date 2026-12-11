@@ -10,13 +10,13 @@ public class EventData
 
     [TextArea] public string _Discription;
 
-    [Header("*** Approve Parameta ***")]
+    [Header("*** Approve Parameter ***")]
     public int _AppElectricity;
     public int _AppMoney;
     public int _AppSatisfaction;
     public int _AppTrust;
 
-    [Header("*** Reject Parameta ***")]
+    [Header("*** Reject Parameter ***")]
     public int _RejElectricity;
     public int _RejMoney;
     public int _RejSatisfaction;

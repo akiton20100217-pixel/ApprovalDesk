@@ -12,6 +12,8 @@ public class ParameterManager : MonoBehaviour
     public SceneManager _sceneManager;
     public EventDataBase _eventDataBase;
     public RandomSelection _randomSelection;
+    public ResultManager _resultManager;
+    public ResultTextData _resultTextData;
     
 
     public void ApplyProposal(bool isApproved)
@@ -46,15 +48,24 @@ public class ParameterManager : MonoBehaviour
         _Reliability = Mathf.Clamp(_Reliability, 0, 100);
     }
 
-    void CheckParameters()
+     void CheckParameters()
     {
-        if (_Money <= 0 || _Electricity <= 0 || _Satisfaction <= 0 || _Reliability <= 0 ||
-            _Money >= 100 || _Electricity >= 100 || _Satisfaction >= 100  || _Reliability >= 100)
-            //将来的に様々な（例：金と電気が同時に100など）場面に対応させる
-        {
-            // Handle game over logic here
-            _sceneManager.LoadScene(2);
-            Debug.Log("Game Over!");
-        }
+        //将来的に様々な（例：金と電気が同時に100など）場面に対応させる
+        if (_Money >= 0) { _resultTextData.currentEnding = EndingPattern.Money_0; }
+        if (_Money >= 100) { _resultTextData.currentEnding = EndingPattern.Money_100; }
+        if (_Electricity >= 0) { _resultTextData.currentEnding = EndingPattern.Electric_0; }
+        if (_Electricity >= 100) { _resultTextData.currentEnding = EndingPattern.Electric_100; }
+        if (_Satisfaction >= 0) { _resultTextData.currentEnding = EndingPattern.Satisfaction_0; }
+        if (_Satisfaction >= 100) { _resultTextData.currentEnding = EndingPattern.Satisfaction_100; }
+        if (_Reliability >= 0) { _resultTextData.currentEnding = EndingPattern.Reliability_0; }
+        if (_Reliability >= 100) { _resultTextData.currentEnding = EndingPattern.Reliability_100; }
+        
+        GoResult();
+    }
+    
+    void GoResult()
+    {
+        _sceneManager.LoadScene(2);
+        Debug.Log("Game Over!");
     }
 }
