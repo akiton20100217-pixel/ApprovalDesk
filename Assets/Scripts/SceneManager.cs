@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "SceneManager", menuName = "Scriptable Objects/SceneManager")]

@@ -13,10 +13,9 @@ public class ApprovalRejectSystem : MonoBehaviour
     public ProposalInstance _ProposalInstance;
 
     [Header("*** Parameter Manager Reference ***")]
-    public ProposalMasterData _ProposalData;
     public ParameterManager _ParameterManager;
     public SceneManager _SceneManager;
-    public ResultManager  _ResultManager; 
+    public ResultTextData  _ResultTextData; 
     
     void Start()
     {
@@ -74,6 +73,7 @@ public class ApprovalRejectSystem : MonoBehaviour
         if (_ProposalInstance._ProposalCount >= 5) //5はクリアに必要な提案書数なので後々、変数で管理
         {
             //ゲームクリアの演出処理をここに追加
+            _ResultTextData.currentEnding = EndingPattern.NormalEnding;
             _SceneManager.LoadScene(2);
         }
         else

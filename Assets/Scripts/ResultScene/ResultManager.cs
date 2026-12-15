@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class ResultManager : MonoBehaviour
 {
@@ -32,5 +33,15 @@ public class ResultManager : MonoBehaviour
         {
             Debug.LogWarning("該当するエンディングデータが登録されていません");
         }
+    }
+    
+    public void OnReStartButton()
+    {
+        _sceneManager.LoadScene(0);
+    }
+
+    public void OnTitleButton()
+    {
+        _sceneManager.LoadScene(1);
     }
 }
