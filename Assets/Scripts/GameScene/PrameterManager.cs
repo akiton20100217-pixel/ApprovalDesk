@@ -47,20 +47,36 @@ public class ParameterManager : MonoBehaviour
         _Satisfaction = Mathf.Clamp(_Satisfaction, 0, 100);
         _Reliability = Mathf.Clamp(_Reliability, 0, 100);
     }
-
-     void CheckParameters()
+    
+    void CheckParameters()
     {
-        //将来的に様々な（例：金と電気が同時に100など）場面に対応させる
-        if (_Money >= 0) { _resultTextData.currentEnding = EndingPattern.Money_0; }
-        if (_Money >= 100) { _resultTextData.currentEnding = EndingPattern.Money_100; }
-        if (_Electricity >= 0) { _resultTextData.currentEnding = EndingPattern.Electric_0; }
-        if (_Electricity >= 100) { _resultTextData.currentEnding = EndingPattern.Electric_100; }
-        if (_Satisfaction >= 0) { _resultTextData.currentEnding = EndingPattern.Satisfaction_0; }
-        if (_Satisfaction >= 100) { _resultTextData.currentEnding = EndingPattern.Satisfaction_100; }
-        if (_Reliability >= 0) { _resultTextData.currentEnding = EndingPattern.Reliability_0; }
-        if (_Reliability >= 100) { _resultTextData.currentEnding = EndingPattern.Reliability_100; }
-        
+        EndingPattern? ending = DetermineEnding();
+
+        // どの条件にも当てはまらなければ何もしない
+        if (ending == null) return;
+
+        _resultTextData.currentEnding = ending.Value;
         GoResult();
+    }
+    
+    EndingPattern? DetermineEnding()
+    {
+        // 将来、複合条件（例：金と電気が同時に100）はここ（一番上）に追加する
+        // if (_Money >= 100 && _Electricity >= 100) return EndingPattern.○○;
+
+        if (_Reliability <= 0)    return EndingPattern.Reliability_0;
+        if (_Reliability >= 100)  return EndingPattern.Reliability_100;
+
+        if (_Satisfaction <= 0)   return EndingPattern.Satisfaction_0;
+        if (_Satisfaction >= 100) return EndingPattern.Satisfaction_100;
+
+        if (_Electricity <= 0)    return EndingPattern.Electric_0;
+        if (_Electricity >= 100)  return EndingPattern.Electric_100;
+
+        if (_Money <= 0)          return EndingPattern.Money_0;
+        if (_Money >= 100)        return EndingPattern.Money_100;
+
+        return null;
     }
     
     void GoResult()

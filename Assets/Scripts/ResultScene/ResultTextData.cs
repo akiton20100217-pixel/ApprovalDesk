@@ -15,13 +15,15 @@ public enum EndingPattern
     NormalEnding
 }
 
+
+
 [Serializable]
 public class EndingContent
 {
     public EndingPattern EndingPattern;
     public string title;
-    [TextArea(3, 6)]
-    public string description;
+    public bool cleared;
+    [TextArea(3, 6)] public string description;
 }
 
 [CreateAssetMenu(fileName = "ResultText", menuName = "Scriptable Objects/ResultText")]
