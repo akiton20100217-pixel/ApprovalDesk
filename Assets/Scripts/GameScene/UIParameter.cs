@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
 
-public class UIParamata : MonoBehaviour
+public class UIParameter : MonoBehaviour
 {
     [FormerlySerializedAs("parameterManager")] 
     [Header("*** Parameter Reference ***")]

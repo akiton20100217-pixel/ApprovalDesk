@@ -70,7 +70,7 @@ public class ApprovalRejectSystem : MonoBehaviour
         _ProposalInstance._IsProposalActive = false; //提案書がシーン内にない状態にする
 
         //ゲームクリア判定
-        if (_ProposalInstance._ProposalCount >= 5) //5はクリアに必要な提案書数なので後々、変数で管理
+        if (_ProposalInstance._ProposalCount >= 50) //50はクリアに必要な提案書数なので後々、変数で管理
         {
             //ゲームクリアの演出処理をここに追加
             _ResultTextData.currentEnding = EndingPattern.NormalEnding;

@@ -219,7 +219,7 @@ Transform:
   m_GameObject: {fileID: 118044272}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 140, y: 180, z: 0}
+  m_LocalPosition: {x: 140, y: 185, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -432,9 +432,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4309c9daf62b6a438958e9b25218dff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParameterManager
-  _sceneManager: {fileID: 0}
-  _eventDataBase: {fileID: 0}
-  _randomSelection: {fileID: 0}
+  _sceneManager: {fileID: 11400000, guid: cba88fcd55123574499508efdf2e518e, type: 2}
+  _eventDataBase: {fileID: 11400000, guid: 0198ab1aa6dfc434ebab2f6f390bc84f, type: 2}
+  _randomSelection: {fileID: 513455093}
+  _proposalInstance: {fileID: 817015687}
+  _resultTextData: {fileID: 11400000, guid: 43de7a715efcb9f40b938df0d06d07ac, type: 2}
 --- !u!1 &473860492
 GameObject:
   m_ObjectHideFlags: 0
@@ -1456,8 +1458,8 @@ MonoBehaviour:
   _Canvas: {fileID: 905376348}
   _IsProposalActive: 0
   _ProposalCount: 0
+  RandomSelectionID: 0
   _InstantProposal: {fileID: 0}
-  _ProposalID: 0
   _NameText: {fileID: 517526582}
   _DescriptionText: {fileID: 1916395832}
   _prefabProposal: {fileID: 7916635470278908397, guid: e61a072730cbe1e498b420209bd78c2b, type: 3}
@@ -2168,9 +2170,9 @@ MonoBehaviour:
   _ApprovalButton: {fileID: 473860494}
   _RejectButton: {fileID: 609313835}
   _ProposalInstance: {fileID: 817015687}
-  _ProposalData: {fileID: 11400000, guid: f46265fc723a06c43923c29027c4619b, type: 2}
   _ParameterManager: {fileID: 451364596}
   _SceneManager: {fileID: 11400000, guid: cba88fcd55123574499508efdf2e518e, type: 2}
+  _ResultTextData: {fileID: 11400000, guid: 43de7a715efcb9f40b938df0d06d07ac, type: 2}
 --- !u!4 &1409972674
 Transform:
   m_ObjectHideFlags: 0

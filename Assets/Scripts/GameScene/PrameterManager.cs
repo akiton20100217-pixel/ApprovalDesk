@@ -12,13 +12,13 @@ public class ParameterManager : MonoBehaviour
     public SceneManager _sceneManager;
     public EventDataBase _eventDataBase;
     public RandomSelection _randomSelection;
-    public ResultManager _resultManager;
+    public ProposalInstance _proposalInstance;
     public ResultTextData _resultTextData;
     
 
     public void ApplyProposal(bool isApproved)
     {
-        int randomID = _randomSelection.currentID;
+        int randomID = _proposalInstance.RandomSelectionID;
         
         if (isApproved == true)
         {
